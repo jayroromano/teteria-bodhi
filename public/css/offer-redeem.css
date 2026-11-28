@@ -1,0 +1,56 @@
+.staff-redeem {
+  width: min(520px, calc(100% - 32px));
+  margin: 32px auto;
+  padding: clamp(16px, 4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.staff-redeem h1 {
+  font-size: clamp(2rem, 7vw, 3rem);
+}
+
+.staff-redeem form,
+.offer-redeem-form {
+  margin-block: 12px;
+}
+
+.staff-redeem label,
+.offer-redeem-form label {
+  display: grid;
+  gap: 6px;
+  margin-block: 10px;
+}
+
+.staff-redeem input,
+.offer-redeem-form input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+
+.staff-redeem video {
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  margin-top: 10px;
+}
+
+.offer-redeem-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-block: 10px;
+}
+
+.offer-ticket img {
+  display: block;
+  margin: 8px 0;
+  width: min(240px, 100%);
+  height: auto;
+}

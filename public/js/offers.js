@@ -9,6 +9,8 @@
   const submit = form.querySelector('button[type="submit"]');
   const close = document.querySelector('#offer-order-close');
   const feedback = document.querySelector('#offer-order-feedback');
+  const refresh = document.querySelector('#offer-order-refresh');
+  const ticket = document.querySelector('#offer-customer-ticket');
   let order;
   let busy = false;
 
@@ -16,12 +18,25 @@
     order = { offer, requestId: crypto.randomUUID(), email: '' };
     form.reset();
     submit.hidden = false;
+    refresh.hidden = true;
+    ticket.textContent = '';
     feedback.textContent = '';
     document.querySelector('#offer-order-detail').textContent =
       `${offer.name} · ${price.format(offer.promo_cents / 100)} · Sin cobro real`;
     dialog.showModal();
   }
 
+  refresh.addEventListener('click', async () => {
+    if (busy) return;
+    busy = refresh.disabled = close.disabled = true;
+    try {
+      await window.bodhiOfferRedeem.showTicket(order.id, ticket);
+    } catch (error) {
+      ticket.textContent = error.message;
+    } finally {
+      busy = refresh.disabled = close.disabled = false;
+    }
+  });
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('cancel', event => {
     if (busy) event.preventDefault();
@@ -46,6 +61,8 @@
       if (data.status === 'expired') {
         feedback.textContent = 'Este pedido ha caducado. Cierra la ventana y abre una compra nueva.';
       } else {
+        order.id = data.id;
+        refresh.hidden = false;
         const state = data.status === 'test_paid' ? 'Pagado de prueba' : 'Pendiente de pago de prueba';
         feedback.textContent = `${state} · ${price.format(data.amount_cents / 100)} · Pedido ${data.id.slice(0, 8)}`;
       }

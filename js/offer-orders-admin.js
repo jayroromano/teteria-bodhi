@@ -20,11 +20,31 @@
     const name = document.createElement('strong');
     const details = document.createElement('p');
     const expired = Date.parse(item.expires_at) <= Date.now();
-    const state = item.paid_at ? 'Pagado de prueba' : expired ? 'Caducado' : 'Pendiente';
+    const payment = item.paid_at ? 'Pagado de prueba' : expired ? 'Caducado' : 'Pendiente';
+    const state = item.redeemed_at ? `${payment} · Canjeado` : payment;
     name.textContent = `${item.offer_name} · ${price.format(item.amount_cents / 100)}`;
     details.textContent = `${state} · Pedido ${item.id.slice(0, 8)} · ${item.email}`;
     entry.append(name, details);
-    if (!item.paid_at && !expired) {
+    if (item.paid_at && !item.redeemed_at) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'offer-secondary';
+      button.textContent = 'Ver QR y código';
+      const result = document.createElement('div');
+      result.className = 'offer-ticket';
+      result.setAttribute('role', 'status');
+      button.addEventListener('click', async () => {
+        button.disabled = true;
+        try {
+          await window.bodhiOfferRedeem.showTicket(item.id, result);
+        } catch (error) {
+          result.textContent = error.message;
+        } finally {
+          button.disabled = false;
+        }
+      });
+      entry.append(button, result);
+    } else if (!item.paid_at && !expired) {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'offer-secondary';
@@ -56,5 +76,6 @@
     }
   }
 
+  document.querySelector('#admin-redeem-form').addEventListener('bodhi:redeemed', () => run());
   document.addEventListener('bodhi:offers-open', () => run());
 })();

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Canje de prueba · Tetería Bodhi</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/offer-redeem.css">
+  <script src="/js/offer-redeem.js" defer></script>
+  <script src="/js/offer-redeem-staff.js" defer></script>
+</head>
+<body>
+  <main class="staff-redeem">
+    <h1>Canje de prueba</h1>
+    <p id="staff-status" role="status">Comprobando acceso…</p>
+    <form id="staff-login" hidden>
+      <label>Contraseña de canje <input name="password" type="password" required maxlength="256" autocomplete="current-password"></label>
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+    <section id="staff-scan" hidden aria-label="Canje del personal">
+      <div class="offer-redeem-actions">
+        <button type="button" class="btn" id="staff-camera">Activar cámara</button>
+        <button type="button" class="btn line" id="staff-logout">Cerrar sesión</button>
+      </div>
+      <video id="staff-video" playsinline muted hidden></video>
+      <form id="staff-redeem-form" class="offer-redeem-form">
+        <label>Escanea el QR o escribe el código <input name="value" type="text" inputmode="numeric" required maxlength="47" autocomplete="off" autocapitalize="off"></label>
+        <button class="btn" type="submit">Confirmar canje de prueba</button>
+        <p role="status"></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

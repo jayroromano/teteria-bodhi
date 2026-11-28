@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/admin.css?v=orders">
   <link rel="icon" type="image/png" href="img/logo-bodhi.png">
+  <link rel="stylesheet" href="css/offer-redeem.css">
 </head>
 <body>
 
@@ -291,6 +292,13 @@
           <section class="offer-orders-panel" aria-labelledby="offer-orders-title">
             <h2 id="offer-orders-title">Pedidos de prueba</h2>
             <p id="offer-orders-status" role="status"></p>
+            <form id="admin-redeem-form" class="offer-redeem-form" aria-label="Canje manual de prueba">
+              <label>Código de canje de seis dígitos
+                <input name="value" type="text" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" required autocomplete="off">
+              </label>
+              <button type="submit" class="btn-primary">Canjear código de prueba</button>
+              <p role="status"></p>
+            </form>
             <ul id="offer-orders-list" class="offer-list"></ul>
           </section>
         </div>
@@ -680,6 +688,7 @@ CREATE TABLE reservations (
 
 <script src="js/admin.js"></script>
 <script src="js/offers-admin.js?v=orders" defer></script>
-<script src="js/offer-orders-admin.js" defer></script>
+<script src="js/offer-redeem.js" defer></script>
+<script src="js/offer-orders-admin.js?v=redeem" defer></script>
 </body>
 </html>

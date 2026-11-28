@@ -53,7 +53,16 @@ module.exports = async function handler(req, res) {
     if (read) {
       const result = await supabaseRequest(`${orders}?select=id,offer_name,email,amount_cents,created_at,expires_at,paid_at&order=created_at.desc,id.desc&limit=50`);
       if (result.status !== 200) throw new Error('Orders unavailable');
-      return res.json({ items: result.data });
+      const items = result.data;
+      const paidIds = items.filter(item => item.paid_at).map(item => item.id);
+      if (paidIds.length) {
+        const redemptions = await supabaseRequest(`/rest/v1/online_offer_redemptions?order_id=in.(${paidIds.join(',')})&select=order_id,redeemed_at`);
+        if (redemptions.status === 200) {
+          const byOrder = new Map(redemptions.data.map(row => [row.order_id, row.redeemed_at]));
+          for (const item of items) item.redeemed_at = byOrder.get(item.id) ?? null;
+        }
+      }
+      return res.json({ items });
     }
     if (req.method !== 'POST') {
       res.setHeader('Allow', 'GET, POST, OPTIONS');

@@ -96,6 +96,7 @@
       } catch(e) {}
     })();
   </script>
+  <link rel="stylesheet" href="css/offer-redeem.css">
 </head>
 <body>
 
@@ -278,8 +279,10 @@
             <input type="email" name="email" value="cliente@bodhi.invalid" maxlength="254" required>
           </label>
           <p id="offer-order-feedback" role="status"></p>
+          <div id="offer-customer-ticket" class="offer-ticket" role="status"></div>
           <div class="offer-order-actions">
             <button type="submit" class="btn">Crear pedido de prueba</button>
+            <button type="button" class="btn line" id="offer-order-refresh" hidden>Consultar QR y código</button>
             <button type="button" class="btn line" id="offer-order-close">Cerrar</button>
           </div>
         </form>
@@ -1031,7 +1034,8 @@
 
 <!-- Scripts con ruta relativa -->
 <script src="js/main.js"></script>
-<script src="js/offers.js?v=orders" defer></script>
+<script src="js/offer-redeem.js" defer></script>
+<script src="js/offers.js?v=redeem" defer></script>
 <script src="template-core/js/business-engine.js"></script>
 </body>
 </html>

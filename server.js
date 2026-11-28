@@ -71,6 +71,7 @@ app.use('/businesses', express.static(path.join(__dirname, 'businesses'), { dotf
 // Archivos estáticos de raíz autorizados
 app.get('/robots.txt', (req, res) => res.sendFile(path.join(__dirname, 'robots.txt')));
 app.get('/sitemap.xml', (req, res) => res.sendFile(path.join(__dirname, 'sitemap.xml')));
+app.get(['/canjear', '/canjear.html'], (req, res) => res.sendFile(path.join(__dirname, 'canjear.html')));
 app.get('/admin', (req, res) => res.sendFile(path.join(__dirname, 'admin.html')));
 app.get('/admin.html', (req, res) => res.sendFile(path.join(__dirname, 'admin.html')));
 app.get('/index.html', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
@@ -99,6 +100,7 @@ app.all('/api/admin-logout', adaptVercelHandler(adminLogoutHandler));
 app.all('/api/carta', adaptVercelHandler(cartaHandler));
 app.all('/api/offers', adaptVercelHandler(require('./api/offers')));
 app.all('/api/offer-orders', adaptVercelHandler(require('./api/offer-orders')));
+app.all('/api/offer-redeem', adaptVercelHandler(require('./api/offer-redeem')));
 app.all('/api/business-config', adaptVercelHandler(businessConfigHandler));
 app.all('/api/closed-dates', adaptVercelHandler(closedDatesHandler));
 app.all('/api/holiday-eves', adaptVercelHandler(holidayEvesHandler));
