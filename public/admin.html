@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/admin.css?v=orders">
   <link rel="icon" type="image/png" href="img/logo-bodhi.png">
 </head>
 <body>
@@ -267,7 +267,7 @@
             <label><input type="checkbox" id="offers-enabled" disabled> Mostrar ofertas en la vista previa</label>
             <button type="button" class="btn-primary" id="offers-new" disabled>Nueva oferta</button>
           </div>
-          <p class="offers-note">Las ventas y los canjes estarán disponibles en una fase posterior.</p>
+          <p class="offers-note">Las compras de esta vista previa son simuladas.</p>
           <p id="offers-status" role="status" aria-live="polite"></p>
           <form id="offer-form" hidden>
             <h2 id="offer-form-title">Nueva oferta</h2>
@@ -288,6 +288,11 @@
             </div>
           </form>
           <ul id="offer-list" class="offer-list"></ul>
+          <section class="offer-orders-panel" aria-labelledby="offer-orders-title">
+            <h2 id="offer-orders-title">Pedidos de prueba</h2>
+            <p id="offer-orders-status" role="status"></p>
+            <ul id="offer-orders-list" class="offer-list"></ul>
+          </section>
         </div>
       </section>
 
@@ -674,6 +679,7 @@ CREATE TABLE reservations (
 </nav>
 
 <script src="js/admin.js"></script>
-<script src="js/offers-admin.js" defer></script>
+<script src="js/offers-admin.js?v=orders" defer></script>
+<script src="js/offer-orders-admin.js" defer></script>
 </body>
 </html>

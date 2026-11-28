@@ -8,6 +8,7 @@
   const list = document.querySelector('#offer-list');
   const price = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
   let editing = null;
+  let initialStock;
   let busy = false;
 
   async function request(query, method = 'GET', body) {
@@ -23,6 +24,7 @@
 
   function edit(item = null) {
     editing = item?.id || null;
+    initialStock = item?.stock;
     form.reset();
     document.querySelector('#offer-form-title').textContent = editing ? 'Editar oferta' : 'Nueva oferta';
     if (item) {
@@ -165,6 +167,7 @@
         active: fields.active.checked,
         expires_at: fields.expires.value ? new Date(fields.expires.value).toISOString() : null
       };
+      if (id) record.expected_stock = initialStock;
       const photo = fields.photo.files[0];
       if (photo) record.image_jpeg = await jpeg(photo);
       await request(id ? `&id=${encodeURIComponent(id)}` : '', id ? 'PATCH' : 'POST', record);

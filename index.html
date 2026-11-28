@@ -85,7 +85,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=orders">
   <link rel="icon" type="image/png" href="img/logo-bodhi.png">
   <script>
     (function() {
@@ -270,6 +270,20 @@
       <h2 id="offers-title">Ofertas exclusivas online</h2>
       <p id="offers-preview-note" class="sub" hidden>Vista de prueba. Las compras aún no están disponibles.</p>
       <div class="offers-grid" id="offers-grid"></div>
+      <dialog class="offer-order-dialog" id="offer-order-dialog" aria-labelledby="offer-order-title">
+        <form id="offer-order-form">
+          <h3 id="offer-order-title">Compra de prueba</h3>
+          <p id="offer-order-detail"></p>
+          <label>Correo ficticio
+            <input type="email" name="email" value="cliente@bodhi.invalid" maxlength="254" required>
+          </label>
+          <p id="offer-order-feedback" role="status"></p>
+          <div class="offer-order-actions">
+            <button type="submit" class="btn">Crear pedido de prueba</button>
+            <button type="button" class="btn line" id="offer-order-close">Cerrar</button>
+          </div>
+        </form>
+      </dialog>
     </div>
   </section>
 
@@ -1017,7 +1031,7 @@
 
 <!-- Scripts con ruta relativa -->
 <script src="js/main.js"></script>
-<script src="js/offers.js" defer></script>
+<script src="js/offers.js?v=orders" defer></script>
 <script src="template-core/js/business-engine.js"></script>
 </body>
 </html>

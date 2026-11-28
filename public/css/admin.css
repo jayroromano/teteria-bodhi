@@ -1050,3 +1050,14 @@ table.admin-table tr:hover td {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.offer-orders-panel {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+#offer-orders-status {
+  color: var(--mut);
+  margin-block: 8px;
+}

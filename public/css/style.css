@@ -2445,3 +2445,45 @@ footer {
   color: var(--btnink);
   opacity: .82;
 }
+
+.offer-order-dialog {
+  width: min(480px, calc(100% - 32px));
+  margin: auto;
+  max-height: calc(100% - 32px);
+  padding: clamp(16px, 4vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.offer-order-dialog::backdrop {
+  background: rgb(0 0 0 / .65);
+}
+
+.offer-order-dialog form,
+.offer-order-dialog label {
+  display: grid;
+  gap: 10px;
+}
+
+.offer-order-dialog input {
+  min-width: 0;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--card-bg);
+  color: var(--ink);
+  font: inherit;
+}
+
+.offer-order-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.offer-order-actions [hidden] {
+  display: none;
+}

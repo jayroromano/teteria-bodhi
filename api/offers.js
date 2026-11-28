@@ -1,11 +1,11 @@
 const { verifyToken, extractSessionToken, isTokenRevoked, validateCsrfProtection } = require('../lib/auth');
 const { supabaseRequest } = require('../lib/db');
 const { setCors } = require('../lib/cors');
+const { isOfferPreview, hasOfferStagingAccess } = require('../lib/offer-environment');
 
 const offers = '/rest/v1/online_offers';
 const settings = '/rest/v1/online_offer_settings?id=eq.true';
 const fields = 'id,name,description,original_cents,promo_cents,stock,expires_at,position,active,has_image';
-const stagingHost = 'zvfmlxxkspfsrhrlpuwg.supabase.co';
 const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 const demo = [
   { name: 'Chai y merienda', description: 'Té chai especiado y un gofre para acompañarlo.', original_cents: 950, promo_cents: 750, stock: 8, image: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=800&q=80' },
@@ -65,20 +65,17 @@ async function handler(req, res) {
   const admin = params.get('admin') === '1';
   const id = params.get('id');
   const read = req.method === 'GET';
-  const local = !process.env.VERCEL && !process.env.VERCEL_ENV && process.env.NODE_ENV !== 'production';
-  const preview = process.env.VERCEL_ENV === 'preview';
 
   if (read && !admin && params.get('available') === '1') {
-    return res.json({ available: preview || local });
+    return res.json({ available: isOfferPreview() });
   }
 
-  if (read && !admin && params.get('demo') === '1' && (preview || local)) {
+  if (read && !admin && params.get('demo') === '1' && isOfferPreview()) {
     return res.json({ items: demo });
   }
 
   // Fail closed if a preview is ever configured with a different project.
-  if ((!preview && !local) || process.env.SUPABASE_URL !== `https://${stagingHost}` ||
-    !(process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY)) {
+  if (!hasOfferStagingAccess()) {
     return read && !admin && !id ? res.json({ items: [] }) : res.status(503).json({ error: 'El módulo requiere Supabase de pruebas.' });
   }
 
@@ -134,8 +131,13 @@ async function handler(req, res) {
         const [previous] = id ? await query(`${offerPath}&select=has_image`) : [];
         if (!previous?.has_image) throw new InvalidOffer('Añade una fotografía antes de activar la oferta.');
       }
-      const saved = await query(id ? offerPath : offers, id ? 'PATCH' : 'POST', record);
-      if (!saved.length) return res.status(404).json({ error: 'Oferta no encontrada.' });
+      const expectedStock = body.expected_stock;
+      if (id && expectedStock !== null && (!Number.isInteger(expectedStock) || expectedStock < 0 || expectedStock > 100000)) {
+        throw new InvalidOffer('Vuelve a abrir la oferta antes de guardarla.');
+      }
+      const stockFilter = expectedStock === null ? 'is.null' : `eq.${expectedStock}`;
+      const saved = await query(id ? `${offerPath}&stock=${stockFilter}` : offers, id ? 'PATCH' : 'POST', record);
+      if (!saved.length) return res.status(409).json({ error: 'La oferta o sus unidades han cambiado. Actualiza la lista y vuelve a editarla.' });
       return res.status(id ? 200 : 201).json({ success: true });
     }
     if (req.method === 'DELETE' && id) {
