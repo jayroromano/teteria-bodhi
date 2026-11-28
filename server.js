@@ -100,7 +100,7 @@ app.all('/api/admin-logout', adaptVercelHandler(adminLogoutHandler));
 app.all('/api/carta', adaptVercelHandler(cartaHandler));
 app.all('/api/offers', adaptVercelHandler(require('./api/offers')));
 app.all('/api/offer-orders', adaptVercelHandler(require('./api/offer-orders')));
-app.all('/api/offer-redeem', adaptVercelHandler(require('./api/offer-redeem')));
+app.all('/api/offer-redeem', adaptVercelHandler(require('./lib/offer-redeem')));
 app.all('/api/business-config', adaptVercelHandler(businessConfigHandler));
 app.all('/api/closed-dates', adaptVercelHandler(closedDatesHandler));
 app.all('/api/holiday-eves', adaptVercelHandler(holidayEvesHandler));

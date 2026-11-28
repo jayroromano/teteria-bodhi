@@ -5,6 +5,7 @@ const {
 const { supabaseRequest } = require('../lib/db');
 const { setCors } = require('../lib/cors');
 const { hasOfferStagingAccess } = require('../lib/offer-environment');
+const redeem = require('../lib/offer-redeem');
 
 const orders = '/rest/v1/online_offer_orders';
 const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
@@ -27,11 +28,15 @@ async function rpc(name, input, res) {
 }
 
 module.exports = async function handler(req, res) {
+  const url = new URL(req.url, 'http://localhost');
+  if (url.pathname === '/api/offer-redeem' || url.searchParams.get('redeem') === '1' || req.query?.redeem === '1') {
+    return redeem(req, res);
+  }
   setCors(req, res, 'GET, POST, OPTIONS');
   res.setHeader('Cache-Control', 'no-store');
   if (req.method === 'OPTIONS') return res.status(204).end();
 
-  const params = new URL(req.url, 'http://localhost').searchParams;
+  const params = url.searchParams;
   const read = req.method === 'GET';
   const admin = params.get('admin') === '1';
   if (!hasOfferStagingAccess()) {
