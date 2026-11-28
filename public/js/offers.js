@@ -14,6 +14,10 @@
   let order;
   let busy = false;
 
+  function renderStatus(label) {
+    feedback.textContent = `${label} · ${price.format(order.amount / 100)} · Pedido ${order.id.slice(0, 8)}`;
+  }
+
   function openOrder(offer) {
     order = { offer, requestId: crypto.randomUUID(), email: '' };
     form.reset();
@@ -30,7 +34,14 @@
     if (busy) return;
     busy = refresh.disabled = close.disabled = true;
     try {
-      await window.bodhiOfferRedeem.showTicket(order.id, ticket);
+      const state = await window.bodhiOfferRedeem.showTicket(order.id, ticket);
+      const labels = {
+        ready: 'Pagado de prueba',
+        used: 'Canjeado de prueba',
+        expired: 'Caducado',
+        pending: 'Pendiente de pago de prueba'
+      };
+      if (labels[state]) renderStatus(labels[state]);
     } catch (error) {
       ticket.textContent = error.message;
     } finally {
@@ -62,9 +73,10 @@
         feedback.textContent = 'Este pedido ha caducado. Cierra la ventana y abre una compra nueva.';
       } else {
         order.id = data.id;
+        order.amount = data.amount_cents;
         refresh.hidden = false;
         const state = data.status === 'test_paid' ? 'Pagado de prueba' : 'Pendiente de pago de prueba';
-        feedback.textContent = `${state} · ${price.format(data.amount_cents / 100)} · Pedido ${data.id.slice(0, 8)}`;
+        renderStatus(state);
       }
       submit.hidden = true;
     } catch (error) {

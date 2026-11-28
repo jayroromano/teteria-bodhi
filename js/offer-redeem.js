@@ -25,7 +25,7 @@
     const result = await request({ action: 'ticket', id });
     if (result.state !== 'ready') {
       container.textContent = states[result.state];
-      return;
+      return result.state;
     }
     const code = document.createElement('strong');
     code.textContent = `Código de prueba: ${result.code}`;
@@ -36,6 +36,7 @@
     const expires = document.createElement('p');
     expires.textContent = `Válido hasta el ${expiration.format(new Date(result.expires_at))} (hora de Jerez).`;
     container.replaceChildren(code, image, expires);
+    return result.state;
   }
 
   function setupManual(form, admin) {
