@@ -2372,3 +2372,76 @@ footer {
 }
 
 .closed-notice[hidden] { display: none; }
+
+#ofertas[hidden],
+#offers-nav[hidden],
+#offers-preview-note[hidden] {
+  display: none;
+}
+
+.offers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 275px), 1fr));
+  gap: clamp(16px, 3vw, 28px);
+  margin-top: 24px;
+}
+
+.offer-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  box-shadow: var(--shadow-sm);
+}
+
+.offer-card > img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--sand);
+}
+
+.offer-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(16px, 3vw, 24px);
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+
+.offer-copy > p {
+  color: var(--mut);
+}
+
+.offer-prices {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.offer-prices strong {
+  font-size: 1.4rem;
+  color: var(--ink);
+}
+
+.offer-stock {
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--gold-light);
+  font-size: .875rem;
+}
+
+.offer-copy .btn:disabled {
+  cursor: default;
+  background: var(--btn);
+  color: var(--btnink);
+  opacity: .82;
+}

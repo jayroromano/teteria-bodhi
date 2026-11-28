@@ -61,6 +61,12 @@
           Gestión de Carta
         </button>
       </li>
+      <li class="nav-item" id="offers-admin-nav" hidden>
+        <button type="button" data-tab="offers">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="8" cy="8" r="1"/></svg>
+          Ofertas y ventas
+        </button>
+      </li>
       <li class="nav-item">
         <button type="button" data-tab="closed-dates">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="14" x2="10" y2="16"/><line x1="10" y1="16" x2="15" y2="12"/></svg>
@@ -255,6 +261,36 @@
       </div>
 
       <!-- PESTAÑA 2: GESTIÓN DE CARTA -->
+      <section class="tab-section" id="tab-offers" style="display: none;" aria-label="Ofertas y ventas">
+        <div class="offers-panel">
+          <div class="offers-toolbar">
+            <label><input type="checkbox" id="offers-enabled" disabled> Mostrar ofertas en la vista previa</label>
+            <button type="button" class="btn-primary" id="offers-new" disabled>Nueva oferta</button>
+          </div>
+          <p class="offers-note">Las ventas y los canjes estarán disponibles en una fase posterior.</p>
+          <p id="offers-status" role="status" aria-live="polite"></p>
+          <form id="offer-form" hidden>
+            <h2 id="offer-form-title">Nueva oferta</h2>
+            <div class="offer-fields">
+              <label>Nombre<input name="name" maxlength="100" required></label>
+              <label>Orden<input name="position" type="number" min="0" max="100000" step="1" value="0" required></label>
+              <label class="offer-wide">Descripción<textarea name="description" maxlength="500" rows="3" required></textarea></label>
+              <label>Precio original (€)<input name="original" type="text" inputmode="decimal" required></label>
+              <label>Precio promocional (€)<input name="promo" type="text" inputmode="decimal" required></label>
+              <label>Unidades (opcional)<input name="stock" type="number" min="0" max="100000" step="1"></label>
+              <label>Caducidad (hora del dispositivo)<input name="expires" type="datetime-local"></label>
+              <label class="offer-wide">Fotografía <input name="photo" type="file" accept="image/*"></label>
+              <label class="offer-check"><input name="active" type="checkbox"> Oferta activa</label>
+            </div>
+            <div class="offers-actions">
+              <button type="submit" class="btn-primary">Guardar oferta</button>
+              <button type="button" class="offer-secondary" id="offer-cancel">Cancelar</button>
+            </div>
+          </form>
+          <ul id="offer-list" class="offer-list"></ul>
+        </div>
+      </section>
+
       <div class="tab-section" id="tab-carta" style="display: none;">
         <div class="table-card" style="padding: 24px;">
           <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; margin-bottom: 20px;">
@@ -428,7 +464,7 @@ CREATE TABLE reservations (
                 Recibe un WhatsApp automático a tu móvil personal cada vez que un cliente reserva:
               </p>
               <ol style="font-size: 0.82rem; padding-left: 18px; line-height: 1.6;">
-                <li>Envía por WhatsApp al número <code>+34 644 10 55 84</code> el texto: <code>I allow callmebot to send me messages</code></li>
+                <li>Envía al número indicado en la <a href="https://www.callmebot.com/blog/free-api-whatsapp-messages/" rel="noopener noreferrer">guía de CallMeBot</a> el texto: <code>I allow callmebot to send me messages</code></li>
                 <li>Te responderá en segundos con tu <strong>apikey</strong>.</li>
                 <li>En Vercel (Settings → Environment Variables) añade:<br>
                   <code>WHATSAPP_NOTIFY_PHONE=346XXXXXXXX</code><br>
@@ -462,7 +498,7 @@ CREATE TABLE reservations (
                 <li>Copia tu API Key de Resend.</li>
                 <li>En Vercel añade:<br>
                   <code>RESEND_API_KEY=re_...</code><br>
-                  <code>ADMIN_EMAIL=tu@correo.com</code>
+                  <code>ADMIN_EMAIL=ejemplo@example.invalid</code>
                 </li>
               </ol>
             </div>
@@ -638,5 +674,6 @@ CREATE TABLE reservations (
 </nav>
 
 <script src="js/admin.js"></script>
+<script src="js/offers-admin.js" defer></script>
 </body>
 </html>

@@ -19,59 +19,59 @@
     {
       id: "res_1730730001",
       code: "BDH-1042",
-      name: "Alejandro Morales",
-      phone: "+34 612 34 56 78",
-      email: "alejandro.morales@example.com",
+      name: "Cliente de demostración 1",
+      phone: "",
+      email: "",
       date: new Date().toISOString().split('T')[0],
       time: "19:30",
       guests: 2,
       zone: "interior",
-      notes: "Mesa tranquila junto a los cojines para probar té pakistaní.",
+      notes: "Reserva de demostración.",
       status: "confirmed",
-      admin_notes: "Asignada mesa 4 rincón marroquí.",
+      admin_notes: "",
       created_at: new Date().toISOString()
     },
     {
       id: "res_1730730002",
       code: "BDH-1043",
-      name: "Lucía Fernández",
-      phone: "+34 654 98 76 54",
-      email: "lucia.f@example.com",
+      name: "Cliente de demostración 2",
+      phone: "",
+      email: "",
       date: new Date().toISOString().split('T')[0],
       time: "21:00",
       guests: 6,
       zone: "terraza",
-      notes: "Celebración de cumpleaños de una amiga. Queremos cachimba de frutos del bosque.",
+      notes: "Reserva de demostración.",
       status: "pending",
-      admin_notes: "Pendiente de confirmar si prefieren mesa alta o sofás en terraza.",
+      admin_notes: "",
       created_at: new Date().toISOString()
     },
     {
       id: "res_1730730003",
       code: "BDH-1044",
-      name: "Carlos Ruiz Gómez",
-      phone: "+34 678 11 22 33",
-      email: "carlos.ruiz@example.com",
+      name: "Cliente de demostración 3",
+      phone: "",
+      email: "",
       date: new Date(Date.now() + 86400000).toISOString().split('T')[0],
       time: "20:00",
       guests: 4,
       zone: "indiferente",
-      notes: "Una persona intolerante al gluten para la repostería.",
+      notes: "Reserva de demostración.",
       status: "confirmed",
-      admin_notes: "Avisado al personal de repostería para el baklava sin gluten.",
+      admin_notes: "",
       created_at: new Date().toISOString()
     },
     {
       id: "res_1730730004",
       code: "BDH-1045",
-      name: "Marta Benítez",
-      phone: "+34 699 44 55 66",
-      email: "marta.b@example.com",
+      name: "Cliente de demostración 4",
+      phone: "",
+      email: "",
       date: new Date(Date.now() + 2 * 86400000).toISOString().split('T')[0],
       time: "22:30",
       guests: 3,
       zone: "interior",
-      notes: "Cócteles y cachimba después de cenar.",
+      notes: "Reserva de demostración.",
       status: "confirmed",
       admin_notes: "",
       created_at: new Date().toISOString()
@@ -79,16 +79,16 @@
     {
       id: "res_1730730005",
       code: "BDH-1046",
-      name: "Javier Delgado",
-      phone: "+34 633 77 88 99",
-      email: "javi.delgado@example.com",
+      name: "Cliente de demostración 5",
+      phone: "",
+      email: "",
       date: new Date().toISOString().split('T')[0],
       time: "18:30",
       guests: 2,
       zone: "interior",
-      notes: "Primera visita recomendada por amigos de Jerez.",
+      notes: "Reserva de demostración.",
       status: "completed",
-      admin_notes: "Mesa atendida correctamente.",
+      admin_notes: "",
       created_at: new Date().toISOString()
     }
   ];
@@ -1370,6 +1370,7 @@
     const titleMap = {
       'reservas': 'Reservas',
       'carta': 'Gestión de Carta',
+      'offers': 'Ofertas y ventas',
       'closed-dates': 'Días sin reservas online',
       'holiday-eves': 'Vísperas de festivo',
       'db': 'Base de Datos & Vercel'
@@ -1380,6 +1381,7 @@
     }
 
     if (target === 'carta') loadCartaManager();
+    if (target === 'offers') document.dispatchEvent(new Event('bodhi:offers-open'));
     if (target === 'closed-dates') loadClosedDates();
     if (target === 'holiday-eves') loadHolidayEves();
     if (target === 'db') checkDbHealth();
@@ -1449,8 +1451,8 @@
 
         const payload = {
           name: 'Prueba Verificación Admin',
-          phone: '+34 600 12 34 56',
-          email: 'admin-test@teteriabodhi.es',
+          phone: '000000000',
+          email: 'reserva@example.invalid',
           date: dateStr,
           time: '21:00',
           guests: 2,

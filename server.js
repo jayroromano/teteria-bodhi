@@ -19,6 +19,7 @@ app.use((req, res, next) => {
   next();
 });
 
+app.use('/api/offers', express.json({ limit: '500kb' }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -96,6 +97,7 @@ app.all('/api/admin-login', adaptVercelHandler(adminLoginHandler));
 app.all('/api/admin/login', adaptVercelHandler(adminLoginHandler));
 app.all('/api/admin-logout', adaptVercelHandler(adminLogoutHandler));
 app.all('/api/carta', adaptVercelHandler(cartaHandler));
+app.all('/api/offers', adaptVercelHandler(require('./api/offers')));
 app.all('/api/business-config', adaptVercelHandler(businessConfigHandler));
 app.all('/api/closed-dates', adaptVercelHandler(closedDatesHandler));
 app.all('/api/holiday-eves', adaptVercelHandler(holidayEvesHandler));
